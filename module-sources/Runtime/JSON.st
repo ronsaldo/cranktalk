@@ -42,15 +42,17 @@ parseValue
     | c |
     self consumeWhitespaces.
     readStream atEnd ifTrue: [
-        self error: 'Invalid json input.'
+        self error: 'Invalid JSON input.'
     ].
 
     c := readStream peek.
     (c = $- or: [c isDigit]) ifTrue: [
         ^ self parseNumber
     ].
-
-    ^ nil
+    c isLetter ifTrue: [
+        ^ self parseIdentifier
+    ].
+    self error: 'Invalid JSON input.'
 ].
 
 JSONReader ![
@@ -97,4 +99,21 @@ parseNumber
     ^ isFloat
         ifTrue: [Float parseString: numberString]
         ifFalse: [Integer parseString: numberString]
+].
+
+
+JSONReader ![
+parseIdentifier
+    | startPosition identifier |
+    startPosition := readStream position.
+    [readStream atEnd not and: [readStream peek isLetter]] whileTrue: [
+        readStream next
+    ].
+
+    identifier := readStream copyFrom: startPosition.
+    identifier = 'false' ifTrue: [ ^ false ].
+    identifier = 'true' ifTrue: [ ^ true ].
+    identifier = 'null' ifTrue: [ ^ nil ].
+
+    self error: 'Unsupported json identifier ' , identifier
 ].
