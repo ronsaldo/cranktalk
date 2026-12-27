@@ -184,8 +184,7 @@ crank_talk_SoundStream_fromFileNamed_primitive(crank_talk_PrimitiveContext_t *pr
     crank_talk_oop_t fileNameValue = primContext->arguments[1];
 
     char *fileName = crank_talk_String_asCString(fileNameValue);
-    crank_talk_ByteArray_t *memory = crank_talk_io_readWholeFileAsByteArray(primContext->context, fileName);
-    free(fileName);
+    crank_talk_ByteArray_t *memory = crank_talk_io_readWholeFileAsByteArray(primContext->context, fileName, true);
 
     size_t memorySize = crank_talk_object_getSizeInBytes((crank_talk_oop_t)memory);
     int error = 0;

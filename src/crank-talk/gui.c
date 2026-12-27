@@ -56,7 +56,7 @@ crank_talk_Point_make(crank_talk_VMContext_t *context, crank_talk_oop_t x, crank
 static crank_talk_oop_t
 crank_talk_Font_loadFromFile(crank_talk_VMContext_t *context, const char *fileName)
 {
-    crank_talk_ByteArray_t *bytes = crank_talk_io_readWholeFileAsByteArray(context, fileName);
+    crank_talk_ByteArray_t *bytes = crank_talk_io_readWholeFileAsByteArray(context, fileName, false);
     crank_talk_oop_t fontValue = CrankAllocateValuesObjectWithClassName(context, Font);
     crank_talk_Font_t *font = (crank_talk_Font_t *)fontValue;
     font->rawData = bytes;
