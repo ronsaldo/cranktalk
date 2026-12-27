@@ -56,3 +56,12 @@ next
             collection at: position
         ]
 ].
+
+ReadStream ![
+next: readCount
+    | result endPosition |
+    endPosition := position + readCount min: readLimit.
+    result := collection copyFrom: position + 1 to: endPosition.
+    position := endPosition.
+    ^ result
+].

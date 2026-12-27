@@ -149,3 +149,15 @@ SequenceableCollection ![
     ].
     ^ result
 ].
+
+"copyFrom:to:"
+SequenceableCollection ![
+copyFrom: start to: stop
+    | newSize result |
+    newSize := stop - start + 1.
+    result := self species new: newSize.
+    start to: stop do: [:index |
+        result at: index - start + 1 put: (self at: index)
+    ].
+    ^ result
+].
