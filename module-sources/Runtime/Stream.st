@@ -95,8 +95,12 @@ copyFrom: startingPosition
     ^ collection copyFrom: startingPosition + 1 to: readLimit.
 ].
 
-
 SequenceableCollection ![
 readStream
     ^ ReadStream on: self
+].
+
+StringStream ![
+initialize
+    size := 0.
 ].

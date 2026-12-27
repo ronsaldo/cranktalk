@@ -15,3 +15,11 @@
     self assert: (JSON fromString: 'false') = false.
     self assert: (JSON fromString: 'true') = true.
 ] value.
+
+
+"String parsing"
+[
+    self assert: (JSON fromString: '"Hello World"') = 'Hello World'.
+    self assert: (JSON fromString: '"Hello World\\"') = 'Hello World\'.
+    self assert: (JSON fromString: '"\"Hello World\""') = '"Hello World"'.
+] value.

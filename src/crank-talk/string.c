@@ -583,6 +583,15 @@ crank_talk_Symbol_printOn_primitive(crank_talk_PrimitiveContext_t *primContext)
 }
 
 static void
+crank_talk_StringStream_asString_primitive(crank_talk_PrimitiveContext_t *primContext)
+{
+    if(primContext->argumentCount < 1) return crank_talk_Primitive_fail(primContext);
+
+    crank_talk_oop_t stream = primContext->arguments[0];
+    return crank_talk_Primitive_return(primContext, crank_talk_StringStream_asString(primContext->context, stream));
+}
+
+static void
 crank_talk_StringStream_nextPut_primitive(crank_talk_PrimitiveContext_t *primContext)
 {
     if(primContext->argumentCount < 2) return crank_talk_Primitive_fail(primContext);
@@ -669,6 +678,7 @@ void crank_talk_registerStringPrimitives(crank_talk_VMContext_t* context)
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.SymbolClass, "asSymbol", 1, "Symbol::asSymbol", crank_talk_Symbol_asSymbol_primitive);
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.SymbolClass, "printOn:", 2, "Symbol::printOn:", crank_talk_Symbol_printOn_primitive);
 
+    crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringStreamClass, "asString", 1, "StringStream::asString", crank_talk_StringStream_asString_primitive);
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringStreamClass, "nextPut:", 2, "StringStream::nextPut:", crank_talk_StringStream_nextPut_primitive);
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringStreamClass, "nextPutAll:", 2, "StringStream::nextPutAll:", crank_talk_StringStream_nextPutAll_primitive);
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringStreamClass, "print:", 2, "StringStream::print:", crank_talk_StringStream_print_primitive);

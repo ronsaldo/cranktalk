@@ -49,6 +49,9 @@ parseValue
     (c = $- or: [c isDigit]) ifTrue: [
         ^ self parseNumber
     ].
+    c =$" ifTrue: [
+        ^ self parseString
+    ].
     c isLetter ifTrue: [
         ^ self parseIdentifier
     ].
@@ -116,4 +119,53 @@ parseIdentifier
     identifier = 'null' ifTrue: [ ^ nil ].
 
     self error: 'Unsupported json identifier ' , identifier
+].
+
+JSONReader ![
+parseCharacterInto: stringStream
+    | c |
+    c := readStream next.
+    c = $\ ifTrue: [
+        self parseEscapedCharacterInto: stringStream
+    ] ifFalse: [
+        stringStream nextPut: c
+    ]
+].
+
+JSONReader ![
+parseCharacterHexInto: stringStream
+    self error: 'TODO: hex escaped characters'
+].
+
+JSONReader ![
+parseEscapedCharacterInto: stringStream
+    | c |
+    c := readStream next.
+    c = $" ifTrue: [ ^ stringStream nextPut: c ].
+    c = $\ ifTrue: [ ^ stringStream nextPut: c ].
+    c = $b ifTrue: [ ^ stringStream nextPut: Character backspace ].
+    c = $f ifTrue: [ ^ stringStream nextPut: Character newPage ].
+    c = $n ifTrue: [ ^ stringStream nextPut: Character lf ].
+    c = $r ifTrue: [ ^ stringStream nextPut: Character cr ].
+    c = $t ifTrue: [ ^ stringStream nextPut: Character tab ].
+    c = $u ifTrue: [ ^ self parseCharacterHexInto: stringStream ].
+    self error: 'Unsupported escape character \' , c asString
+].
+
+JSONReader ![
+parseString
+    | startPosition stringStream |
+    readStream peekFor: $".
+
+    startPosition := readStream position.
+    stringStream := StringStream new.
+    [readStream atEnd not and: [readStream peek ~= $"]] whileTrue: [
+        self parseCharacterInto: stringStream.
+    ].
+
+    (readStream peekFor: $") ifFalse: [
+        self error: 'Incomplete json string literal.'
+    ].
+
+    ^ stringStream asString
 ].
