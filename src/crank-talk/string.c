@@ -107,11 +107,11 @@ crank_talk_String_substring(crank_talk_VMContext_t *context, crank_talk_oop_t st
     return result;
 }
 
-CRANK_TALK_API size_t
+CRANK_TALK_API intptr_t
 crank_talk_String_findLastSlash(crank_talk_oop_t path)
 {
     size_t pathSize = crank_talk_object_getSizeInBytes(path);
-    size_t bestFound = 0;
+    intptr_t bestFound = -1;
     char *data = (char*)crank_talk_oop_getBytesData(path);
     for(size_t i = 0; i < pathSize; ++i)
     {
@@ -125,7 +125,9 @@ crank_talk_String_findLastSlash(crank_talk_oop_t path)
 CRANK_TALK_API crank_talk_oop_t
 crank_talk_String_dirname(crank_talk_VMContext_t *context, crank_talk_oop_t path)
 {
-    size_t lastSlachPosition = crank_talk_String_findLastSlash(path);
+    intptr_t lastSlachPosition = crank_talk_String_findLastSlash(path);
+    if(lastSlachPosition < 0)
+        return crank_talk_String_createWithCString(context, "");
     return crank_talk_String_substring(context, path, 0, lastSlachPosition);
 }
 
@@ -133,7 +135,10 @@ CRANK_TALK_API crank_talk_oop_t
 crank_talk_String_basename(crank_talk_VMContext_t *context, crank_talk_oop_t path)
 {
     size_t stringSize = crank_talk_object_getSizeInBytes(path);
-    size_t lastSlachPosition = crank_talk_String_findLastSlash(path);
+    intptr_t lastSlachPosition = crank_talk_String_findLastSlash(path);
+    if(lastSlachPosition < 0)
+        return path;
+
     if(lastSlachPosition >= stringSize)
         return crank_talk_String_createWithCString(context, "");
     size_t count = stringSize - lastSlachPosition - 1;
@@ -464,6 +469,32 @@ crank_talk_String_concat_primitive(crank_talk_PrimitiveContext_t *primContext)
 }
 
 static void
+crank_talk_String_dirname_primitive(crank_talk_PrimitiveContext_t *primContext)
+{
+    if(primContext->argumentCount < 1) return crank_talk_Primitive_fail(primContext);
+    crank_talk_oop_t string = primContext->arguments[0];
+    return crank_talk_Primitive_return(primContext, crank_talk_String_dirname(primContext->context, string));
+}
+
+static void
+crank_talk_String_basename_primitive(crank_talk_PrimitiveContext_t *primContext)
+{
+    if(primContext->argumentCount < 1) return crank_talk_Primitive_fail(primContext);
+    crank_talk_oop_t string = primContext->arguments[0];
+    return crank_talk_Primitive_return(primContext, crank_talk_String_basename(primContext->context, string));
+}
+
+static void
+crank_talk_String_joinPath_primitive(crank_talk_PrimitiveContext_t *primContext)
+{
+    if(primContext->argumentCount < 1) return crank_talk_Primitive_fail(primContext);
+    crank_talk_oop_t leftString = primContext->arguments[0];
+    crank_talk_oop_t rightString = primContext->arguments[1];
+    return crank_talk_Primitive_return(primContext, crank_talk_String_joinPath(primContext->context, leftString, rightString));
+}
+
+    
+static void
 crank_talk_String_withoutElementAtIndex_primitive(crank_talk_PrimitiveContext_t *primContext)
 {
     if(primContext->argumentCount < 2) return crank_talk_Primitive_fail(primContext);
@@ -666,6 +697,9 @@ void crank_talk_registerStringPrimitives(crank_talk_VMContext_t* context)
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringClass, "printOn:", 2, "String::printOn:", crank_talk_String_printOn_primitive);
 
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringClass, ",", 2, "String::,", crank_talk_String_concat_primitive);
+    crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringClass, "dirname", 1, "String::dirname", crank_talk_String_dirname_primitive);
+    crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringClass, "basename", 1, "String::basename", crank_talk_String_basename_primitive);
+    crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringClass, "joinPath:", 2, "String::joinPath:", crank_talk_String_joinPath_primitive);
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringClass, "withoutElementAtIndex:", 2, "String::withoutElementAtIndex:", crank_talk_String_withoutElementAtIndex_primitive);
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringClass, "insertString:atIndex:", 3, "String::insertString:atIndex:", crank_talk_String_insertStringAtIndex_primitive);
 
