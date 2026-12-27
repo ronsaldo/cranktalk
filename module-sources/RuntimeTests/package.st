@@ -3,5 +3,6 @@ thisContext
     loadFile: 'Dictionary.st';
     loadFile: 'IdentityDictionary.st';
     loadFile: 'Numbers.st';
-    loadFile: 'OrderedCollection.st'
+    loadFile: 'OrderedCollection.st';
+    loadFile: 'Stream.st'
     

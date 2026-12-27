@@ -489,6 +489,66 @@ crank_talk_String_insertStringAtIndex_primitive(crank_talk_PrimitiveContext_t *p
     return crank_talk_Primitive_return(primContext, result);
 }
 
+static void
+crank_talk_String_basicAt_primitive(crank_talk_PrimitiveContext_t *primContext)
+{
+    if(primContext->argumentCount < 2) return crank_talk_Primitive_fail(primContext);
+
+    crank_talk_oop_t self = primContext->arguments[0];
+    crank_talk_oop_t indexValue = primContext->arguments[1];
+
+    if(!crank_talk_oop_isNonNullPointer(self))
+        crank_talk_error(primContext->context, "Expected a non-immediate object.");
+    if(!crank_talk_oop_isSmallInteger(indexValue))
+        crank_talk_error(primContext->context, "Expected a small integer index.");
+
+    size_t index = crank_talk_oop_decodeSmallInteger(indexValue);
+
+    crank_talk_ObjectHeader_t *header = crank_talk_object_getHeader(self);
+    size_t classSize = crank_talk_oop_decodeSmallInteger(header->behavior->instanceSize);
+    assert(header->byteSize >= classSize);
+
+    size_t variableByteSize = header->byteSize - classSize;
+    uint8_t *variableByteData = (uint8_t*)header + classSize;
+    assert(header->dataType == CrankTalkGCObjectDataTypeBytes);
+
+    if(index < 1 || index > variableByteSize)
+        crank_talk_error(primContext->context, "Index is out of bounds.");
+    return crank_talk_Primitive_return(primContext, crank_talk_oop_encodeCharacter(variableByteData[index - 1]));
+}
+
+static void
+crank_talk_String_basicAtPut_primitive(crank_talk_PrimitiveContext_t *primContext)
+{
+    if(primContext->argumentCount < 3) return crank_talk_Primitive_fail(primContext);
+
+    crank_talk_oop_t self = primContext->arguments[0];
+    crank_talk_oop_t indexValue = primContext->arguments[1];
+    crank_talk_oop_t value = primContext->arguments[2];
+
+    if(!crank_talk_oop_isNonNullPointer(self))
+        crank_talk_error(primContext->context, "Expected a non-immediate object.");
+    if(!crank_talk_oop_isSmallInteger(indexValue))
+        crank_talk_error(primContext->context, "Expected a small integer index.");
+
+    size_t index = crank_talk_oop_decodeSmallInteger(indexValue);
+
+    crank_talk_ObjectHeader_t *header = crank_talk_object_getHeader(self);
+    size_t classSize = crank_talk_oop_decodeSmallInteger(header->behavior->instanceSize);
+    assert(header->byteSize >= classSize);
+
+    size_t variableByteSize = header->byteSize - classSize;
+    uint8_t *variableByteData = (uint8_t*)header + classSize;
+    assert(header->dataType == CrankTalkGCObjectDataTypeBytes);
+
+    if(index < 1 || index > variableByteSize)
+        crank_talk_error(primContext->context, "Index is out of bounds.");
+    if(!crank_talk_oop_isCharacter(value))
+        crank_talk_error(primContext->context, "Expected an integer value.");
+
+    variableByteData[index - 1] = (uint8_t)crank_talk_oop_decodeCharacter(value);
+    return crank_talk_Primitive_return(primContext, value);
+}
 
 static void
 crank_talk_Symbol_asString_primitive(crank_talk_PrimitiveContext_t *primContext)
@@ -599,6 +659,11 @@ void crank_talk_registerStringPrimitives(crank_talk_VMContext_t* context)
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringClass, ",", 2, "String::,", crank_talk_String_concat_primitive);
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringClass, "withoutElementAtIndex:", 2, "String::withoutElementAtIndex:", crank_talk_String_withoutElementAtIndex_primitive);
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringClass, "insertString:atIndex:", 3, "String::insertString:atIndex:", crank_talk_String_insertStringAtIndex_primitive);
+
+    crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringClass, "basicAt:", 2, "String::basicAt:", crank_talk_String_basicAt_primitive);
+    crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringClass, "basicAt:put:", 3, "String::basicAt:put:", crank_talk_String_basicAtPut_primitive);
+    crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringClass, "at:", 2, "String::at:", crank_talk_String_basicAt_primitive);
+    crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringClass, "at:put:", 3, "String::at:put:", crank_talk_String_basicAtPut_primitive);
 
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.SymbolClass, "asString", 1, "Symbol::asString", crank_talk_Symbol_asString_primitive);
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.SymbolClass, "asSymbol", 1, "Symbol::asSymbol", crank_talk_Symbol_asSymbol_primitive);

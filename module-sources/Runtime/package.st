@@ -16,6 +16,8 @@ thisContext
     loadFile: 'SequenceableCollection.st';
     loadFile: 'OrderedCollection.st';
 
+    loadFile: 'Stream.st';
+
     loadFile: 'Number.st';
 
     loadFile: 'Random.st'.
