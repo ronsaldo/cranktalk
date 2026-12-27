@@ -1,0 +1,10 @@
+"Number parsing"
+[
+    self assert: (JSON fromString: '42') = 42.
+    self assert: (JSON fromString: '-42') = -42.
+
+    self assert: (JSON fromString: '42.5') = 42.5.
+    self assert: (JSON fromString: '-42.5') = -42.5.
+
+    self assert: (JSON fromString: '42.0e+2') = 42.0e2.
+] value.

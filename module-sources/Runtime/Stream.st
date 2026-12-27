@@ -7,6 +7,15 @@ Stream << #PositionableStream
     build.
 
 Stream ![
+close
+].
+
+Stream ![
+closed
+    ^ false
+].
+
+Stream ![
 next
     ^self subclassResponsibility
 ].
@@ -43,6 +52,21 @@ peek
 ].
 
 PositionableStream ![
+peekFor: anObject
+    | nextObject |
+    self atEnd ifTrue: [^ false].
+    nextObject := self next.
+    anObject = nextObject ifTrue: [^ true].
+    position := position - 1.
+    ^ false
+].
+
+PositionableStream ![
+position
+    ^ position
+].
+
+PositionableStream ![
 reset
     position := 0.
 ].
@@ -64,4 +88,15 @@ next: readCount
     result := collection copyFrom: position + 1 to: endPosition.
     position := endPosition.
     ^ result
+].
+
+ReadStream ![
+copyFrom: startingPosition
+    ^ collection copyFrom: startingPosition + 1 to: readLimit.
+].
+
+
+SequenceableCollection ![
+readStream
+    ^ ReadStream on: self
 ].

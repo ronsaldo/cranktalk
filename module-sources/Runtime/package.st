@@ -8,6 +8,9 @@ thisContext
 
     loadFile: 'CompiledFunction.st';
     
+    loadFile: 'Character.st';
+    loadFile: 'Magnitude.st';
+
     loadFile: 'Collection.st';
     loadFile: 'HashedCollection.st';
     loadFile: 'Dictionary.st';
@@ -20,4 +23,6 @@ thisContext
 
     loadFile: 'Number.st';
 
-    loadFile: 'Random.st'.
+    loadFile: 'Random.st';
+
+    loadFile: 'JSON.st'.

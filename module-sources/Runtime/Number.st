@@ -140,6 +140,28 @@ printOn: aStream
     aStream nextPut: $).
 ].
 
+Integer class ![
+parseString: aString
+    | isNegative result |
+    isNegative := false.
+    result := 0.
+    1 to: aString size do: [:i |
+        | c |
+        c := aString at: i.
+        c = $- ifTrue: [
+            isNegative := true.
+        ].
+
+        c isDigit ifTrue: [
+            result := result * 10 + c asInteger - $0 asInteger
+        ].
+    ].
+
+    ^ isNegative
+        ifTrue: [ result negated ]
+        ifFalse: [ result]
+].
+
 "Integer arithmetic"
 Integer ![
 + aNumber

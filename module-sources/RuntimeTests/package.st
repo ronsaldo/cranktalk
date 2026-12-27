@@ -4,5 +4,7 @@ thisContext
     loadFile: 'IdentityDictionary.st';
     loadFile: 'Numbers.st';
     loadFile: 'OrderedCollection.st';
-    loadFile: 'Stream.st'
+    loadFile: 'Stream.st';
+
+    loadFile: 'JSON.st'
     
