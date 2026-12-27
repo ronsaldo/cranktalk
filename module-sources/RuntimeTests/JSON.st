@@ -49,6 +49,10 @@
     self assert: map size = 1.
     self assert: (map at: 'first') = 1.
 
+    map := JSON fromString: '{"first": 1}'.
+    self assert: map size = 1.
+    self assert: (map at: 'first') = 1.
+
     map := JSON fromString: '{"first": 1, "second" : 2 }'.
     self assert: map size = 2.
     self assert: (map at: 'first') = 1.
