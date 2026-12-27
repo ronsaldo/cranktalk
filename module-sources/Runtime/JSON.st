@@ -49,6 +49,9 @@ parseValue
     c = $[ ifTrue: [
         ^ self parseArray
     ].
+    c = ${ ifTrue: [
+        ^ self parseDictionary
+    ].
     (c = $- or: [c isDigit]) ifTrue: [
         ^ self parseNumber
     ].
@@ -85,6 +88,41 @@ parseArray
     ].
 
     self error: 'Incomplete JSON array'
+].
+
+JSONReader ![
+parseDictionary
+    | dictionary |
+    dictionary := Dictionary new.
+
+    readStream peekFor: ${.
+    self consumeWhitespaces.
+    (readStream peekFor: $}) ifTrue: [^ dictionary ].
+
+    [readStream atEnd not ] whileTrue: [
+        | key value |
+        key := self parseValue.
+        self consumeWhitespaces.
+
+        (readStream peekFor: $:) ifFalse: [
+            self error: 'Expected json dictionary element colon'
+        ].
+
+        value := self parseValue.
+        self consumeWhitespaces.
+
+        dictionary at: key put: value.
+
+        (readStream peekFor: $}) ifTrue: [    
+            ^ dictionary
+        ].
+
+        (readStream peekFor: $,) ifFalse: [
+            self error: 'Expected json dictionary comma'
+        ]
+    ].
+
+    self error: 'Incomplete JSON dictionary'
 ].
 
 JSONReader ![
