@@ -20,6 +20,7 @@ thisContext
     loadFile: 'OrderedCollection.st';
 
     loadFile: 'Stream.st';
+    loadFile: 'FileReference.st';
 
     loadFile: 'Number.st';
 

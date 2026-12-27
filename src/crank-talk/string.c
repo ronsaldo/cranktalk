@@ -500,7 +500,6 @@ crank_talk_String_withoutElementAtIndex_primitive(crank_talk_PrimitiveContext_t 
     if(primContext->argumentCount < 2) return crank_talk_Primitive_fail(primContext);
     if(!crank_talk_oop_isSmallInteger(primContext->arguments[1])) return crank_talk_Primitive_fail(primContext);
 
-
     crank_talk_oop_t string = primContext->arguments[0];
     intptr_t index = crank_talk_oop_decodeSmallInteger(primContext->arguments[1]);
     crank_talk_oop_t result = crank_talk_String_withoutElementAtIndex(primContext->context, string, index - 1);
