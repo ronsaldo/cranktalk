@@ -92,7 +92,7 @@ next: readCount
 
 ReadStream ![
 copyFrom: startingPosition
-    ^ collection copyFrom: startingPosition + 1 to: readLimit.
+    ^ collection copyFrom: startingPosition + 1 to: position.
 ].
 
 SequenceableCollection ![

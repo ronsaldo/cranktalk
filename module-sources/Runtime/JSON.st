@@ -46,16 +46,45 @@ parseValue
     ].
 
     c := readStream peek.
+    c = $[ ifTrue: [
+        ^ self parseArray
+    ].
     (c = $- or: [c isDigit]) ifTrue: [
         ^ self parseNumber
     ].
-    c =$" ifTrue: [
+    c = $" ifTrue: [
         ^ self parseString
     ].
     c isLetter ifTrue: [
         ^ self parseIdentifier
     ].
     self error: 'Invalid JSON input.'
+].
+
+JSONReader ![
+parseArray
+    | array |
+    readStream peekFor: $[.
+    self consumeWhitespaces.
+    (readStream peekFor: $]) ifTrue: [^ #() ].
+
+    array := OrderedCollection new.
+
+    [readStream atEnd not ] whileTrue: [
+        | value |
+        value := self parseValue.
+        array add: value.
+        self consumeWhitespaces.
+        (readStream peekFor: $]) ifTrue: [    
+            ^ array asArray
+        ].
+
+        (readStream peekFor: $,) ifFalse: [
+            self error: 'Expected json array comma'
+        ]
+    ].
+
+    self error: 'Incomplete JSON array'
 ].
 
 JSONReader ![

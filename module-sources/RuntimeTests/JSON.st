@@ -16,10 +16,25 @@
     self assert: (JSON fromString: 'true') = true.
 ] value.
 
-
 "String parsing"
 [
     self assert: (JSON fromString: '"Hello World"') = 'Hello World'.
     self assert: (JSON fromString: '"Hello World\\"') = 'Hello World\'.
     self assert: (JSON fromString: '"\"Hello World\""') = '"Hello World"'.
+] value.
+
+"Array parsing"
+[
+    | array |
+    array := JSON fromString: '[]'.
+    self assert: array size = 0.
+
+    array := JSON fromString: '[ 42 ] '.
+    self assert: array size = 1.
+    self assert: array first = 42.
+
+    array := JSON fromString: '[ 42, 5] '.
+    self assert: array size = 2.
+    self assert: array first = 42.
+    self assert: array second = 5.
 ] value.
