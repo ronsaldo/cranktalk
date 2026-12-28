@@ -90,6 +90,20 @@ crank_talk_Float_parseString_primitive(crank_talk_PrimitiveContext_t *primContex
 }
 
 static void
+crank_talk_Float_infinity_primitive(crank_talk_PrimitiveContext_t *primContext)
+{
+    if(primContext->argumentCount < 1) return crank_talk_Primitive_fail(primContext);
+    return crank_talk_Primitive_return(primContext, crank_talk_oop_fromFloat(primContext->context, INFINITY));
+}
+
+static void
+crank_talk_Float_negativeInfinity_primitive(crank_talk_PrimitiveContext_t *primContext)
+{
+    if(primContext->argumentCount < 1) return crank_talk_Primitive_fail(primContext);
+    return crank_talk_Primitive_return(primContext, crank_talk_oop_fromFloat(primContext->context, -INFINITY));
+}
+
+static void
 crank_talk_Float_printOn_primitive(crank_talk_PrimitiveContext_t *primContext)
 {
     if(primContext->argumentCount < 2) return crank_talk_Primitive_fail(primContext);
@@ -581,6 +595,8 @@ crank_talk_registerNumbersPrimitives(crank_talk_VMContext_t* context)
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.CharacterClass, ">", 2, "Character::>", crank_talk_Character_greaterThan_primitive);
     
     crank_talk_createAndSetPrimitiveMethod(context, (crank_talk_oop_t)crank_talk_oop_getClass(context, context->roots.FloatClass), "parseString:", 2, "Float::parseString:", crank_talk_Float_parseString_primitive);
+    crank_talk_createAndSetPrimitiveMethod(context, (crank_talk_oop_t)crank_talk_oop_getClass(context, context->roots.FloatClass), "infinity", 1, "Float::infinity", crank_talk_Float_infinity_primitive);
+    crank_talk_createAndSetPrimitiveMethod(context, (crank_talk_oop_t)crank_talk_oop_getClass(context, context->roots.FloatClass), "negativeInfinity", 1, "Float::negativeInfinity", crank_talk_Float_negativeInfinity_primitive);
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.FloatClass, "printOn:", 2, "Float::printOn:", crank_talk_Float_printOn_primitive);
 
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.FloatClass, "negated", 1, "Float::negated", crank_talk_Float_negated_primitive);

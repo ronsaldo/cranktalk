@@ -18,6 +18,27 @@ origin: anOrigin corner: aCorner
     ^ self basicNew setPoint: anOrigin point: aCorner
 ].
 
+Rectangle class ![
+merging: aListOfRectangles
+    | minX minY maxX maxY |
+    minX := minY := Float infinity.
+    maxX := maxY := Float negativeInfinity.
+
+    aListOfRectangles do: [:each |
+        | origin corner |
+        origin := each origin.
+        corner := each corner.
+
+        minX := minX min: origin x.
+        minY := minY min: origin y.
+
+        maxX := maxX max: corner x.
+        maxY := maxY max: corner y.
+    ].
+
+    ^ minX @ minY corner: maxX @ maxY
+].
+
 Rectangle ![
 setPoint: anOrigin point: aCorner
     origin := anOrigin.
@@ -56,3 +77,8 @@ intersects: aRectangle
 	rOrigin y >= corner y ifTrue: [ ^ false ].
 	^ true
 ].
+
+Rectangle ![
+printOn: aStream
+    aStream print: origin; nextPutAll: ' corner: '; print: corner 
+]
