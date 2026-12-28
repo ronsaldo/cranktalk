@@ -35,6 +35,19 @@ crank_talk_Form_fromFileNamed_primitive(crank_talk_PrimitiveContext_t *primConte
     memcpy(bits->elements, data, bitsDataSize);
     stbi_image_free(data);
 
+    // Convert RGBA -> BGRA
+    uint32_t *pixels = (uint32_t *)bits->elements;
+    for(size_t i = 0; i < width*height; ++i) {
+        uint32_t pixel = pixels[i];
+
+        uint32_t r = pixel & 0xFF;
+        uint32_t g = (pixel >> 8) & 0xFF;
+        uint32_t b = (pixel >> 16) & 0xFF;
+        uint32_t a = (pixel >> 24) & 0xFF;
+
+        pixels[i] = b | (g << 8) | (r << 16) | (a << 24);
+    }
+
     crank_talk_Form_t *form = (crank_talk_Form_t *)CrankAllocateValuesObjectWithClassName(primContext->context, Form);
     form->bits = bits;
     form->width = crank_talk_oop_encodeSmallInteger(width);

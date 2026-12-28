@@ -132,6 +132,23 @@ at: key ifAbsent: aBlock
 ].
 
 Dictionary ![
+at: key ifAbsentPut: aBlock
+    | index association |
+    index := self scanForOrIncreaseCapacity: key.
+
+    association := storage at: index.
+    association == nil ifTrue: [
+        association := Association key: key value: aBlock value.
+        storage at: index put: association.
+
+        size := size + 1.
+        self checkCapacityIncrementThreshold.
+    ].
+
+    ^ association value
+].
+
+Dictionary ![
 printOn: aStream
     | capacity outputCount|
     aStream print: self class.
