@@ -11,6 +11,12 @@ asFileReference
     ^ FileReference path: self
 ].
 
+FileReference ![
+asFileReference
+    ^ self
+].
+
+
 FileReference class ![
 path: newPath
     ^ self new setPath: newPath.
@@ -64,4 +70,9 @@ parent
 FileReference ![
 printOn: aStream
     aStream nextPutAll: 'File @ '; nextPutAll: path
+].
+
+FileReference ![
+resolve: aRelativePath
+    ^ (path joinPath: aRelativePath path) asFileReference
 ].
