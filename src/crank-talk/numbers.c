@@ -412,6 +412,69 @@ crank_talk_SmallInteger_divideFraction_primitive(crank_talk_PrimitiveContext_t *
 }
 
 static void
+crank_talk_SmallInteger_bitAnd_primitive(crank_talk_PrimitiveContext_t *primContext)
+{
+    if(primContext->argumentCount < 2) return crank_talk_Primitive_fail(primContext);
+    crank_talk_oop_t self = primContext->arguments[0];
+    crank_talk_oop_t operand = primContext->arguments[1];
+
+    if(!crank_talk_oop_isSmallInteger(operand)) return crank_talk_Primitive_fail(primContext);
+
+    intptr_t value = crank_talk_oop_decodeSmallInteger(self);
+    intptr_t operandValue = crank_talk_oop_decodeSmallInteger(operand);
+
+    return crank_talk_Primitive_return(primContext, crank_talk_oop_encodeSmallInteger(value & operandValue));
+}
+
+static void
+crank_talk_SmallInteger_bitOr_primitive(crank_talk_PrimitiveContext_t *primContext)
+{
+    if(primContext->argumentCount < 2) return crank_talk_Primitive_fail(primContext);
+    crank_talk_oop_t self = primContext->arguments[0];
+    crank_talk_oop_t operand = primContext->arguments[1];
+
+    if(!crank_talk_oop_isSmallInteger(operand)) return crank_talk_Primitive_fail(primContext);
+
+    intptr_t value = crank_talk_oop_decodeSmallInteger(self);
+    intptr_t operandValue = crank_talk_oop_decodeSmallInteger(operand);
+
+    return crank_talk_Primitive_return(primContext, crank_talk_oop_encodeSmallInteger(value | operandValue));
+}
+
+static void
+crank_talk_SmallInteger_bitXor_primitive(crank_talk_PrimitiveContext_t *primContext)
+{
+    if(primContext->argumentCount < 2) return crank_talk_Primitive_fail(primContext);
+    crank_talk_oop_t self = primContext->arguments[0];
+    crank_talk_oop_t operand = primContext->arguments[1];
+
+    if(!crank_talk_oop_isSmallInteger(operand)) return crank_talk_Primitive_fail(primContext);
+
+    intptr_t value = crank_talk_oop_decodeSmallInteger(self);
+    intptr_t operandValue = crank_talk_oop_decodeSmallInteger(operand);
+
+    return crank_talk_Primitive_return(primContext, crank_talk_oop_encodeSmallInteger(value ^ operandValue));
+}
+
+static void
+crank_talk_SmallInteger_bitShift_primitive(crank_talk_PrimitiveContext_t *primContext)
+{
+    if(primContext->argumentCount < 2) return crank_talk_Primitive_fail(primContext);
+    crank_talk_oop_t self = primContext->arguments[0];
+    crank_talk_oop_t operand = primContext->arguments[1];
+
+    if(!crank_talk_oop_isSmallInteger(operand)) return crank_talk_Primitive_fail(primContext);
+
+    intptr_t value = crank_talk_oop_decodeSmallInteger(self);
+    intptr_t operandValue = crank_talk_oop_decodeSmallInteger(operand);
+    if(operandValue >= 0)
+        return crank_talk_Primitive_return(primContext, crank_talk_oop_encodeSmallInteger(value << operandValue));
+    else
+        return crank_talk_Primitive_return(primContext, crank_talk_oop_encodeSmallInteger(value >> (-operandValue)));
+}
+
+
+static void
 crank_talk_SmallInteger_equals_primitive(crank_talk_PrimitiveContext_t *primContext)
 {
     if(primContext->argumentCount < 2) return crank_talk_Primitive_fail(primContext);
@@ -538,6 +601,11 @@ crank_talk_registerNumbersPrimitives(crank_talk_VMContext_t* context)
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.SmallIntegerClass, "//", 2, "SmallInteger:://", crank_talk_SmallInteger_divide_primitive);
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.SmallIntegerClass, "\\\\", 2, "SmallInteger::\\\\", crank_talk_SmallInteger_modulo_primitive);
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.SmallIntegerClass, "/", 2,  "SmallInteger::/",  crank_talk_SmallInteger_divideFraction_primitive);
+
+    crank_talk_createAndSetPrimitiveMethod(context, context->roots.SmallIntegerClass, "bitAnd:", 2, "SmallInteger::bitAnd:",  crank_talk_SmallInteger_bitAnd_primitive);
+    crank_talk_createAndSetPrimitiveMethod(context, context->roots.SmallIntegerClass, "bitOr:", 2, "SmallInteger::bitOr:",  crank_talk_SmallInteger_bitOr_primitive);
+    crank_talk_createAndSetPrimitiveMethod(context, context->roots.SmallIntegerClass, "bitXor:", 2, "SmallInteger::bitXor:",  crank_talk_SmallInteger_bitXor_primitive);
+    crank_talk_createAndSetPrimitiveMethod(context, context->roots.SmallIntegerClass, "bitShift:", 2, "SmallInteger::bitXor:",  crank_talk_SmallInteger_bitShift_primitive);
     
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.SmallIntegerClass, "=",  2, "SmallInteger::=",  crank_talk_SmallInteger_equals_primitive);
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.SmallIntegerClass, "~=", 2, "SmallInteger::~=", crank_talk_SmallInteger_notEquals_primitive);

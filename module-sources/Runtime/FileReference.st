@@ -17,8 +17,23 @@ path: newPath
 ].
 
 FileReference ![
+path
+    ^ path
+].
+
+FileReference ![
 setPath: newPath
     path := newPath
+].
+
+FileReference ![
+= other
+    ^ self class == other class and: [path = other path]
+].
+
+FileReference ![
+hash
+    ^ self class hash bitXor: path hash
 ].
 
 FileReference ![
