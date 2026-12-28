@@ -116,7 +116,7 @@ associationAt: key ifAbsent: aBlock
 
 Dictionary ![
 at: key
-    ^ self at: key ifAbsent: [self error: 'Key not found']
+    ^ self at: key ifAbsent: [self error: 'Key not found ' , key printString]
 ].
 
 Dictionary ![

@@ -440,6 +440,39 @@ crank_talk_True_printOn_primitive(crank_talk_PrimitiveContext_t *primContext)
 }
 
 static void
+crank_talk_String_equals_primitive(crank_talk_PrimitiveContext_t *primContext)
+{
+    if(primContext->argumentCount < 2) return crank_talk_Primitive_fail(primContext);
+
+    crank_talk_oop_t self = primContext->arguments[0];
+    crank_talk_oop_t operand = primContext->arguments[1];
+
+    // Check the class
+    if(crank_talk_oop_getClass(primContext->context, self) != crank_talk_oop_getClass(primContext->context, operand))
+        return crank_talk_Primitive_return(primContext, crank_talk_oop_fromBoolean(primContext->context, false));
+
+    // Check the size
+    size_t selfSize = crank_talk_object_getSizeInBytes(self);
+    size_t operandSize = crank_talk_object_getSizeInBytes(operand);
+    if(selfSize != operandSize)
+        return crank_talk_Primitive_return(primContext, crank_talk_oop_fromBoolean(primContext->context, false));
+
+    bool isEquals = memcmp(crank_talk_oop_getBytesData(self), crank_talk_oop_getBytesData(operand), selfSize) == 0;
+    return crank_talk_Primitive_return(primContext, crank_talk_oop_fromBoolean(primContext->context, isEquals));
+}
+
+static void
+crank_talk_String_hash_primitive(crank_talk_PrimitiveContext_t *primContext)
+{
+    if(primContext->argumentCount < 1) return crank_talk_Primitive_fail(primContext);
+
+    crank_talk_oop_t self = primContext->arguments[0];
+    size_t selfSize = crank_talk_object_getSizeInBytes(self);
+    size_t hash = crank_talk_String_computeHashWithBytes(selfSize, crank_talk_oop_getBytesData(self));
+    return crank_talk_Primitive_return(primContext, crank_talk_oop_encodeSmallInteger((uint32_t)hash));
+}
+
+static void
 crank_talk_String_asString_primitive(crank_talk_PrimitiveContext_t *primContext)
 {
     if(primContext->argumentCount < 1) return crank_talk_Primitive_fail(primContext);
@@ -691,6 +724,9 @@ void crank_talk_registerStringPrimitives(crank_talk_VMContext_t* context)
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.UndefinedObjectClass, "printOn:", 2, "UndefinedObject::printOn:",crank_talk_UndefinedObject_printOn_primitive);
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.FalseClass, "printOn:", 2, "False::printOn:", crank_talk_False_printOn_primitive);
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.TrueClass, "printOn:", 2, "True::printOn:", crank_talk_True_printOn_primitive);
+
+    crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringClass, "=", 2, "String::=", crank_talk_String_equals_primitive);
+    crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringClass, "hash", 1, "String::hash", crank_talk_String_hash_primitive);
 
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringClass, "asString", 1, "String::asString", crank_talk_String_asString_primitive);
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.StringClass, "printOn:", 2, "String::printOn:", crank_talk_String_printOn_primitive);

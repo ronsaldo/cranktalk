@@ -558,6 +558,18 @@ crank_talk_SmallInteger_greaterOrEquals_primitive(crank_talk_PrimitiveContext_t 
     return crank_talk_Primitive_return(primContext, crank_talk_oop_fromBoolean(primContext->context, value >= operandValue));
 }
 
+static void
+crank_talk_SmallInteger_hashMultiply_primitive(crank_talk_PrimitiveContext_t *primContext)
+{
+    if(primContext->argumentCount < 1) return crank_talk_Primitive_fail(primContext);
+    crank_talk_oop_t self = primContext->arguments[0];
+    intptr_t value = crank_talk_oop_decodeSmallInteger(self);
+
+    intptr_t hashValue = (value * 1664525) & ((1<<28) - 1);
+    return crank_talk_Primitive_return(primContext, crank_talk_oop_encodeSmallInteger(hashValue));
+
+}
+
 void
 crank_talk_registerNumbersPrimitives(crank_talk_VMContext_t* context)
 {
@@ -613,4 +625,6 @@ crank_talk_registerNumbersPrimitives(crank_talk_VMContext_t* context)
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.SmallIntegerClass, "<=", 2, "SmallInteger::<=", crank_talk_SmallInteger_lessOrEquals_primitive);
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.SmallIntegerClass, ">",  2, "SmallInteger::>",  crank_talk_SmallInteger_greaterThan_primitive);
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.SmallIntegerClass, ">=", 2, "SmallInteger::>=", crank_talk_SmallInteger_greaterOrEquals_primitive);
+
+    crank_talk_createAndSetPrimitiveMethod(context, context->roots.SmallIntegerClass, "hashMultiply", 1,  "SmallInteger::hashMultiply",  crank_talk_SmallInteger_hashMultiply_primitive);
 }

@@ -18,6 +18,7 @@ thisContext
     loadFile: 'MethodDictionary.st';
     loadFile: 'SequenceableCollection.st';
     loadFile: 'OrderedCollection.st';
+    loadFile: 'Symbol.st';
 
     loadFile: 'Stream.st';
     loadFile: 'FileReference.st';

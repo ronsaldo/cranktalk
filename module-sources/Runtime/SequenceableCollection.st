@@ -128,6 +128,17 @@ SequenceableCollection ![
     ^ self hasEqualElements: otherCollection
 ].
 
+SequenceableCollection ![
+hash
+    | hash |
+    hash := self species hash.
+    1 to: self size do: [:index |
+        hash := (hash + (self at: index) hash) hashMultiply
+    ].
+
+    ^ hash
+].
+
 "Setters"
 SequenceableCollection ![
 atAllPut: anObject
