@@ -9,6 +9,11 @@ extent: anExtent
 ].
 
 Rectangle class ![
+center: aCenter halfExtent: aHalfExtent
+    ^ self basicNew setPoint: aCenter - aHalfExtent point: aCenter + aHalfExtent
+].
+
+Rectangle class ![
 origin: anOrigin corner: aCorner
     ^ self basicNew setPoint: anOrigin point: aCorner
 ].
