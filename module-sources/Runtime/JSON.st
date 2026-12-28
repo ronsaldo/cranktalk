@@ -210,6 +210,7 @@ parseEscapedCharacterInto: stringStream
     c := readStream next.
     c = $" ifTrue: [ ^ stringStream nextPut: c ].
     c = $\ ifTrue: [ ^ stringStream nextPut: c ].
+    c = $/ ifTrue: [ ^ stringStream nextPut: c ].
     c = $b ifTrue: [ ^ stringStream nextPut: Character backspace ].
     c = $f ifTrue: [ ^ stringStream nextPut: Character newPage ].
     c = $n ifTrue: [ ^ stringStream nextPut: Character lf ].
