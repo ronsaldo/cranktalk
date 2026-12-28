@@ -87,4 +87,19 @@ normalized
     ^ (x / l) @ (y / l)
 ].
 
+Point ![
+min: aPoint
+    ^ (x min: aPoint x) @ (y min: aPoint y)
+].
+
+Point ![
+max: aPoint
+    ^ (x max: aPoint x) @ (y max: aPoint y)
+].
+
+Point ![
+min: minPoint max: maxPoint
+    ^ (self min: minPoint) max: maxPoint
+].
+
 "Stdio stdout print: (0@1) + (2 @ -3); lf."
