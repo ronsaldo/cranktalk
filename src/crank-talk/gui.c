@@ -428,9 +428,13 @@ crank_talk_FormCanvas_drawTranslucentImage(crank_talk_VMContext_t *context,
     int formPitch = formWidth*4;
     uint8_t *formBits = form->bits->elements;
 
+    // Compute some source paramters
+    float sourceWidth = fSourceMaxX - fSourceMinX;
+    float sourceHeight = fSourceMaxY - fSourceMinY;
+
     // Fetch the source form parameters
     int sourceFormWidth = (int)crank_talk_oop_decodeSmallInteger(sourceForm->width);
-    int sourceFormHeight = (int)crank_talk_oop_decodeSmallInteger(sourceForm->height);
+    //int sourceFormHeight = (int)crank_talk_oop_decodeSmallInteger(sourceForm->height);
     int sourceFormPitch = sourceFormWidth*4;
     uint8_t *sourceFormBits = sourceForm->bits->elements;
 
@@ -461,8 +465,8 @@ crank_talk_FormCanvas_drawTranslucentImage(crank_talk_VMContext_t *context,
             if(flipX)
                 alphaX = 1 - alphaX;
 
-            float sourceS = sourceFormWidth*alphaX;
-            float sourceT = sourceFormHeight*alphaY;
+            float sourceS = fSourceMinX + sourceWidth*alphaX;
+            float sourceT = fSourceMinY + sourceHeight*alphaY;
 
             int sourceLeft = (int)sourceS;
             int sourceTop = (int)sourceT;
