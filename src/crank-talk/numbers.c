@@ -302,6 +302,36 @@ crank_talk_Float_sin_primitive(crank_talk_PrimitiveContext_t *primContext)
 }
 
 static void
+crank_talk_Float_floor_primitive(crank_talk_PrimitiveContext_t *primContext)
+{
+    if(primContext->argumentCount < 1) return crank_talk_Primitive_fail(primContext);
+    crank_talk_oop_t self = primContext->arguments[0];
+
+    double value = crank_talk_oop_asFloat(self);
+    return crank_talk_Primitive_return(primContext, crank_talk_oop_encodeSmallInteger(floor(value)));
+}
+
+static void
+crank_talk_Float_ceiling_primitive(crank_talk_PrimitiveContext_t *primContext)
+{
+    if(primContext->argumentCount < 1) return crank_talk_Primitive_fail(primContext);
+    crank_talk_oop_t self = primContext->arguments[0];
+
+    double value = crank_talk_oop_asFloat(self);
+    return crank_talk_Primitive_return(primContext, crank_talk_oop_encodeSmallInteger(ceil(value)));
+}
+
+static void
+crank_talk_Float_truncated_primitive(crank_talk_PrimitiveContext_t *primContext)
+{
+    if(primContext->argumentCount < 1) return crank_talk_Primitive_fail(primContext);
+    crank_talk_oop_t self = primContext->arguments[0];
+
+    double value = crank_talk_oop_asFloat(self);
+    return crank_talk_Primitive_return(primContext, crank_talk_oop_encodeSmallInteger((intptr_t)value));
+}
+
+static void
 crank_talk_SmallInteger_printOn_primitive(crank_talk_PrimitiveContext_t *primContext)
 {
     if(primContext->argumentCount < 2) return crank_talk_Primitive_fail(primContext);
@@ -618,6 +648,9 @@ crank_talk_registerNumbersPrimitives(crank_talk_VMContext_t* context)
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.FloatClass, "ln",  1, "Float::ln",  crank_talk_Float_ln_primitive);
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.FloatClass, "cos", 1, "Float::cos", crank_talk_Float_cos_primitive);
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.FloatClass, "sin", 1, "Float::sin", crank_talk_Float_sin_primitive);
+    crank_talk_createAndSetPrimitiveMethod(context, context->roots.FloatClass, "floor", 1, "Float::floor", crank_talk_Float_floor_primitive);
+    crank_talk_createAndSetPrimitiveMethod(context, context->roots.FloatClass, "ceiling", 1, "Float::ceiling", crank_talk_Float_ceiling_primitive);
+    crank_talk_createAndSetPrimitiveMethod(context, context->roots.FloatClass, "truncated", 1, "Float::truncated", crank_talk_Float_truncated_primitive);
     
     crank_talk_createAndSetPrimitiveMethod(context, context->roots.SmallIntegerClass, "printOn:", 2, "SmallInteger::printOn:", crank_talk_SmallInteger_printOn_primitive);
 

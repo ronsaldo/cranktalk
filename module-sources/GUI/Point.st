@@ -102,4 +102,17 @@ min: minPoint max: maxPoint
     ^ (self min: minPoint) max: maxPoint
 ].
 
-"Stdio stdout print: (0@1) + (2 @ -3); lf."
+Point ![
+ceiling
+    ^ x ceiling @ y ceiling
+].
+
+Point ![
+floor
+    ^ x floor @ y floor
+].
+
+Point ![
+truncated
+    ^ x truncated @ y truncated
+].
