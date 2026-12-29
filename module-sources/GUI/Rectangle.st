@@ -51,6 +51,16 @@ extent
 ].
 
 Rectangle ![
+halfExtent
+    ^ self extent / (2@2)
+].
+
+Rectangle ![
+center
+    ^ origin + self halfExtent
+].
+
+Rectangle ![
 corner
     ^ corner
 ].
